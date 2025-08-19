@@ -10,10 +10,11 @@ function AdminUpdate() {
   const [age, setAge] = useState("");
   const [address, setAddress] = useState("");
   const [phoneNo, setPhoneNo] = useState("");
+  const [profilePhotoUrl, setProfilePhotoUrl] = useState(null); // store current profile image
 
   const navigate = useNavigate();
   const { id } = useParams();
-const Back_End_URL=process.env.REACT_APP_BACKEND_URL;
+  const Back_End_URL = process.env.REACT_APP_BACKEND_URL;
 
   useEffect(() => {
     const fetchData = async () => {
@@ -24,6 +25,7 @@ const Back_End_URL=process.env.REACT_APP_BACKEND_URL;
         setAge(user.Age);
         setAddress(user.Address);
         setPhoneNo(user.PhoneNo);
+        setProfilePhotoUrl(user.ProfilePhoto); // set current image
       } catch (err) {
         console.error("Failed to fetch data:", err);
       }
@@ -31,7 +33,7 @@ const Back_End_URL=process.env.REACT_APP_BACKEND_URL;
     fetchData();
   }, [id]);
 
-  // Handle update submit
+  // Handle update submit (does not update image)
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
@@ -48,19 +50,22 @@ const Back_End_URL=process.env.REACT_APP_BACKEND_URL;
     }
   };
 
-  // Cancel button
   const handleCancel = () => {
     navigate("/admin-crud");
   };
 
   return (
     <>
-      <Admincurd/>
+      <Admincurd />
       <div className="backdrop">
         <div className="modal">
           <h3>Update Profile</h3>
           <div className="NewClz">
-            <img id="IMG1" src={DefauProfile} alt="profile icon" />
+            <img
+              id="IMG1"
+              src={profilePhotoUrl ? profilePhotoUrl : DefauProfile}
+              alt="profile icon"
+            />
             <form onSubmit={handleSubmit}>
               <label>Name
                 <input
